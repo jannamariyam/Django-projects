@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Destination Details{% endblock %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Top Banner Image -->
+{% if images %}
+    <div class="mb-4">
+        <img src="{{ images.0.image.url }}" alt="Featured image" class="img-fluid rounded shadow-sm w-100" style="max-width: 100%; height: 250px; object-fit: cover;">
+    </div>
+{% endif %}
+
+    <!-- Destination Title -->
+    <div class="text-center mb-4">
+        <h2 class="display-5 fw-bold">{{ destinations.place_name }}</h2>
+        <hr class="w-25 mx-auto">
+    </div>
+
+    <!-- Destination Info Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <p><strong>🌤 Weather:</strong> {{ destinations.weather }}</p>
+                    <p><strong>🏛 State:</strong> {{ destinations.state }}</p>
+                    <p><strong>📍 District:</strong> {{ destinations.district }}</p>
+                    <p><strong>🗺 Map:</strong>
+                        <a href="{{ destinations.map_link }}" target="_blank" class="text-decoration-underline">View Map</a>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>📝 Description:</strong></p>
+                    <ul class="ps-3">
+                        {% for sentence in details %}
+                            {% if sentence.strip %}
+                                <li class="mb-1">{{ sentence }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destination Images Gallery -->
+    <h3 class="mb-3 text-center">Gallery</h3>
+    <div class="row">
+        {% for image in images %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ image.image.url }}" alt="Destination Image" class="card-img-top rounded" style="height: 220px; object-fit: cover;">
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted text-center">No images available for this destination.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="{% url 'index' %}" class="btn btn-secondary">
+            ⬅ Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
+

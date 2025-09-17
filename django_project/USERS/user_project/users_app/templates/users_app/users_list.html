@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Users List</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        img {
+            max-width: 100px;
+        }
+        .actions {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Users List</h1>
+
+    <div class="actions">
+        <!-- Create New User button -->
+        <a href="{% url 'admin-user-create-form' %}">
+            <button type="button">Create New User</button>
+        </a>
+
+        <!-- Logout button -->
+        <form method="post" action="{% url 'admin-logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email_id }}</td>
+            <td>{{ user.phone }}</td>
+            <td>
+                {% if user.image %}
+                    <img src="{{ user.image.url }}" alt="User Image">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'admin-user-detail' user.id %}">View</a> |
+                <a href="{% url 'admin-user-update' user.id %}">Update</a> |
+                <a href="{% url 'admin-user-delete' user.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

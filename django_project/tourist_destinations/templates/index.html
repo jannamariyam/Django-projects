@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Tourist Destinations{% endblock %}
+
+{% block content %}
+
+<!-- Logo Section -->
+<div class="text-center mb-4">
+    <img src="{% static 'assets/img/logo1.png.jpg' %}" alt="Tourist App Logo" class="img-fluid" style="max-height: 100px;">
+</div>
+
+<h2 class="mb-4 text-center">Explore Tourist Destinations</h2>
+
+<!-- Add Destination Button -->
+<a href="{% url 'create_destination' %}" class="btn btn-success mb-4">+ Add Destination</a>
+
+<!-- Search Form -->
+<form method="POST" class="mb-4">
+    {% csrf_token %}
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search by place name...">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+</form>
+
+<!-- Display Destinations -->
+{% if destinations %}
+    <div class="row">
+        {% for dest in destinations %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% with image_url=dest.get_first_image_url %}
+                        {% if image_url %}
+                            <img src="{{ image_url }}" class="card-img-top" alt="{{ dest.place_name }}">
+                        {% else %}
+                            <div class="text-center p-3 text-muted">No image available.</div>
+                        {% endif %}
+                    {% endwith %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ dest.place_name }}</h5>
+                        <p class="card-text">{{ dest.description|truncatewords:25 }}</p>
+
+                        {% if dest.id %}
+                            <a href="{% url 'destination_fetch' dest.id %}" class="btn btn-sm btn-primary">Details</a>
+                            <a href="{% url 'update_detail' dest.id %}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{% url 'destination_delete' dest.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                        {% else %}
+                            <p class="text-muted">Invalid destination ID</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center">
+        <ul class="pagination">
+            {% if destinations.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ destinations.previous_page_number }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item active"><a class="page-link">{{ destinations.number }}</a></li>
+            {% if destinations.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ destinations.next_page_number }}">Next</a></li>
+            {% endif %}
+        </ul>
+    </div>
+{% else %}
+    <p>No destinations available.</p>
+{% endif %}
+
+{% endblock %}

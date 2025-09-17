@@ -1,0 +1,12 @@
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="mb-3">
+        <label for="images" class="form-label">Upload Images</label>
+        <input type="file" name="images" multiple class="form-control" id="images">
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+</form>

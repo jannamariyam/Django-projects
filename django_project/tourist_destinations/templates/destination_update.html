@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Destination{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Update: {{ destinations.place_name }}</h2>
+
+<form method="POST" enctype="multipart/form-data" action="{% url 'update_detail' destinations.id %}">
+    {% csrf_token %}
+
+    <!-- Destination Fields -->
+    <div class="mb-3">
+        <label class="form-label">Place Name</label>
+        <input type="text" name="place_name" class="form-control" value="{{ destinations.place_name }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Weather</label>
+        <input type="text" name="weather" class="form-control" value="{{ destinations.weather }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">State</label>
+        <input type="text" name="state" class="form-control" value="{{ destinations.state }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">District</label>
+        <input type="text" name="district" class="form-control" value="{{ destinations.district }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Map Link</label>
+        <input type="url" name="map_link" class="form-control" value="{{ destinations.map_link }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="4">{{ destinations.description }}</textarea>
+    </div>
+
+    <!-- Display Current Images with Delete Option -->
+    <div class="mb-3">
+        <label class="form-label">Current Images</label>
+        <div class="row">
+            {% for image in destinations.images.all %}
+                <div class="col-md-3 text-center mb-3">
+                    <img src="{{ image.image.url }}" alt="Destination Image" class="img-thumbnail mb-1" style="max-height: 120px;">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="delete_images" value="{{ image.id }}" id="deleteImage{{ image.id }}">
+                        <label class="form-check-label small" for="deleteImage{{ image.id }}">Delete</label>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No images uploaded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Upload New Images -->
+    <div class="mb-3">
+        <label class="form-label">Add New Images (max 6)</label>
+        <div id="image-inputs">
+            <input type="file" name="images" class="form-control mb-2">
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="addImageInput()">Add Another Image</button>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function addImageInput() {
+        const container = document.getElementById('image-inputs');
+        const count = container.querySelectorAll('input[type="file"]').length;
+        if (count < 6) {
+            const newInput = document.createElement('input');
+            newInput.type = 'file';
+            newInput.name = 'images';
+            newInput.className = 'form-control mb-2';
+            container.appendChild(newInput);
+        } else {
+            alert("You can only upload up to 6 new images.");
+        }
+    }
+</script>
+{% endblock %}
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.user.username }}'s Profile</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+        img {
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ profile.user.username }}'s Profile</h1>
+
+    <div>
+        <!-- Check if profile_pic exists, if not show a default image -->
+        <img src="{% if profile.profile_pic %}{{ profile.profile_pic.url }}{% else %}{% static 'profile_pics/default.jpg' %}{% endif %}" alt="{{ profile.user.username }}'s profile picture" width="150">
+    </div>
+
+    <div>
+        <p><strong>Bio:</strong> {{ profile.bio|default:"No bio provided." }}</p>
+        <p><strong>Contact Number:</strong> {{ profile.contact_number }}</p>
+
+        <!-- Displaying the "Edit Profile" link if the user is logged in and is the same user -->
+        {% if request.user == profile.user %}
+            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+        {% endif %}
+    </div>
+
+    <hr>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

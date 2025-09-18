@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Blog Posts</title>
+</head>
+<body>
+<h2>All Blog Posts</h2>
+
+{% for post in page_obj %}
+  <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+    <h3>{{ post.title }}</h3>
+    <p>By {{ post.author.username }} on {{ post.created_at|date:"F d, Y" }}</p>
+    
+    {% if post.image %}
+      <img src="{{ post.image.url }}" alt="Post Image" style="max-height: 200px;">
+    {% endif %}
+    
+    <p>{{ post.content|truncatechars:200 }}</p>
+    <a href="{% url 'post_detail' post.id %}">Read more</a>
+  </div>
+{% empty %}
+  <p>No posts available.</p>
+{% endfor %}
+
+<!-- Pagination controls -->
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+
+</body>
+</html>

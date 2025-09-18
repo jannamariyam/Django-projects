@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+    </style>
+</head>
+<body>
+    <h2>Register</h2>
+
+    <form method="POST" enctype="multipart/form-data" id="registerForm">
+        {% csrf_token %}
+
+        <!-- Non-field errors -->
+        {% if user_form.non_field_errors %}
+            <div class="error">{{ user_form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Username -->
+        <div class="form-group">
+            <label for="id_username">Username:</label><br>
+            {{ user_form.username }}<br>
+            {% for error in user_form.username.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+            <span class="error" id="usernameError"></span><br>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="id_email">Email:</label><br>
+            {{ user_form.email }}<br>
+            {% for error in user_form.email.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+            <span class="error" id="emailError"></span><br>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label for="id_password">Password:</label><br>
+            {{ user_form.password }}<br>
+            {% for error in user_form.password.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+            <span class="error" id="passwordError"></span><br>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <label for="id_confirm_password">Confirm Password:</label><br>
+            {{ user_form.confirm_password }}<br>
+            {% for error in user_form.confirm_password.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+            <span class="error" id="confirmPasswordError"></span><br>
+        </div>
+
+        <!-- First Name -->
+        <div class="form-group">
+            <label for="id_first_name">First Name:</label><br>
+            {{ user_form.first_name }}<br>
+            {% for error in user_form.first_name.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group">
+            <label for="id_last_name">Last Name:</label><br>
+            {{ user_form.last_name }}<br>
+            {% for error in user_form.last_name.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+
+        <!-- Contact Number -->
+        <div class="form-group">
+            <label for="id_contact_number">Contact Number:</label><br>
+            {{ profile_form.contact_number }}<br>
+            {% for error in profile_form.contact_number.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+            <span class="error" id="contactNumberError"></span><br>
+        </div>
+
+        <!-- Profile Picture -->
+        <div class="form-group">
+            <label for="id_profile_pic">Profile Picture:</label><br>
+            {{ profile_form.profile_pic }}<br>
+            {% for error in profile_form.profile_pic.errors %}
+                <span class="error">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        const form = document.getElementById("registerForm");
+
+        form.addEventListener("input", function () {
+            const username = document.getElementById("id_username");
+            const email = document.getElementById("id_email");
+            const password = document.getElementById("id_password");
+            const confirmPassword = document.getElementById("id_confirm_password");
+            const contactNumber = document.getElementById("id_contact_number");
+
+            if (username) {
+                const usernameVal = username.value;
+                const letterCount = (usernameVal.match(/[A-Za-z]/g) || []).length;
+                if (usernameVal.length < 4) {
+                    document.getElementById("usernameError").textContent = "Username must be at least 4 characters.";
+                } else if (letterCount < 2) {
+                    document.getElementById("usernameError").textContent = "Username must contain at least two letters.";
+                } else {
+                    document.getElementById("usernameError").textContent = "";
+                }
+            }
+
+            if (email) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email.value)) {
+                    document.getElementById("emailError").textContent = "Enter a valid email.";
+                } else {
+                    document.getElementById("emailError").textContent = "";
+                }
+            }
+
+            if (password) {
+                const pw = password.value;
+                const passwordError = document.getElementById("passwordError");
+                if (pw.length < 6) {
+                    passwordError.textContent = "Password must be at least 6 characters.";
+                } else if (!/[A-Z]/.test(pw)) {
+                    passwordError.textContent = "Must contain at least one uppercase letter.";
+                } else if (!/[a-z]/.test(pw)) {
+                    passwordError.textContent = "Must contain at least one lowercase letter.";
+                } else if (!/[\d\W]/.test(pw)) {
+                    passwordError.textContent = "Must contain a number or special character.";
+                } else {
+                    passwordError.textContent = "";
+                }
+            }
+
+            if (confirmPassword) {
+                const pw = password?.value || "";
+                if (confirmPassword.value !== pw) {
+                    document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+                } else {
+                    document.getElementById("confirmPasswordError").textContent = "";
+                }
+            }
+
+            if (contactNumber) {
+                const val = contactNumber.value;
+                const numberError = document.getElementById("contactNumberError");
+                if (!/^\d{10}$/.test(val)) {
+                    numberError.textContent = "Contact number must be exactly 10 digits.";
+                } else {
+                    numberError.textContent = "";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

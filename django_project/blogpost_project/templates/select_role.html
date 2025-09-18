@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Role</title>
+</head>
+<body>
+    <h1>Select Your Role</h1>
+
+    <form action="{% url 'admin_redirect' %}" method="get" style="display:inline;">
+        <button type="submit">Admin</button>
+    </form>
+
+    <form action="{% url 'user_redirect' %}" method="get" style="display:inline;">
+        <button type="submit">User</button>
+    </form>
+</body>
+</html>

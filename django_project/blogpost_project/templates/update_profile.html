@@ -1,0 +1,36 @@
+<!-- search_results.html -->
+<h2>Search Results for "{{ query }}"</h2>
+
+<!-- Show posts -->
+{% if posts_list %}
+    <h3>Posts</h3>
+    <ul>
+        {% for post in posts_list %}
+            <li>
+                <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<!-- Show users -->
+{% if users_list %}
+    <h3>Users</h3>
+    <ul>
+        {% for user, profile in users_list|zip:user_profiles %}
+            <li>
+                <a href="{% url 'view_user_profile' user.username %}">
+                    <img src="{{ profile.profile_picture.url }}" alt="{{ user.username }}'s profile picture" width="50" height="50">
+                    {{ user.username }}
+                    <p>{{ profile.bio }}</p>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No users found matching your query.</p>
+{% endif %}
+
+{% if message %}
+    <p>{{ message }}</p>
+{% endif %}

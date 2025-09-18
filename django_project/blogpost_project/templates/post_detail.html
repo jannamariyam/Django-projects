@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <h2>{{ post.title }}</h2>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="Post Image" style="max-width: 300px; height: auto;">
+    {% endif %}
+
+    <p>{{ post.content }}</p>
+    <p><em>By {{ post.author.username }} on {{ post.created_at|date:"F j, Y H:i" }}</em></p>
+
+    <h3>Comments:</h3>
+    {% for comment in comments %}
+        <div>
+            <p>{{ comment.text }}</p>
+            <p><small>Comment by {{ comment.author.username }} on {{ comment.created_at|date:"F j, Y H:i" }}</small></p>
+        </div>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+
+    <h3>Add a Comment:</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Post Comment</button>
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

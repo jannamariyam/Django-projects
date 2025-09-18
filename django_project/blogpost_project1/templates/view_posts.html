@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>All Blog Posts</h2>
+{% for post in posts %}
+  <div style="border: 1px solid #ccc; padding: 10px;">
+    <h3>{{ post.title }}</h3>
+    <p>By {{ post.author.username }} on {{ post.created_at }}</p>
+    {% if post.image %}
+      <img src="{{ post.image.url }}" style="max-height: 200px;">
+    {% endif %}
+    <p>{{ post.content|slice:":200" }}...</p>
+  </div>
+{% empty %}
+  <p>No posts available.</p>
+{% endfor %}
+
+</body>
+</html>
